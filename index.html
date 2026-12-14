@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doheogo</title>
+<meta name="claude:search" content="Doheogo là web học tiếng Trung cho người mới bắt đầu, có chú heo hồng cổ vũ. Người học đi theo lộ trình bài ngắn mở khóa dần, nghe và chọn nghĩa, luyện thanh điệu, ghép cặp, xếp câu, viết chữ Hán trên bảng có gợi ý nét, giữ chuỗi ngày học, điểm và tim. Giao diện màu hồng, hợp với iPad và điện thoại, theo kiểu ứng dụng học ngoại ngữ bằng bài học ngắn.">
+<meta name="description" content="Học tiếng Trung từ con số không cùng heo hồng: bài ngắn, nghe trước, viết chữ có gợi ý.">
+<meta name="theme-color" content="#ff6fa6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doheogo">
+<meta name="application-name" content="Doheogo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Doheogo, về lộ trình"><span class="logo" id="logo"></span><span>Doheogo</span></a>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="app"><p class="loading">Heo đang chuẩn bị bài…</p></main>
+<nav class="tabs" aria-label="Mục chính">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="7" cy="19" r="3"/><path d="M9 7l6 3M15 14l-6 3" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Học</span></a>
+  <a href="#practice" data-nav="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5M4 13a8 8 0 0 0 14 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 2v5h5M18 22v-5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ôn tập</span></a>
+  <a href="#viet" data-nav="viet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5a2 2 0 0 0-2.8 0L9 12.2l2.8 2.8 8.7-8.7a2 2 0 0 0 0-2.8z"/><path d="M8 13.5c-2.5 0-4 1.6-4 4 0 1.2-.6 2-1.5 2.5 3.8.8 7.5-.3 8.2-3.7z"/></svg><span>Bảng viết</span></a>
+  <a href="#sotay" data-nav="sotay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Sổ tay</span></a>
+  <a href="#toi" data-nav="toi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg><span>Tôi</span></a>
+</nav>
+<div class="buddy" id="buddy" aria-live="polite"><div class="bubble" id="bubble"></div><div class="buddy-pig" id="buddyPig"></div></div>
+<div class="rain" id="rain" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="strokes.js"></script>
+<script src="hanzi-writer.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
