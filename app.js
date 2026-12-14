@@ -156,24 +156,28 @@ function beep(ok) {
 
 /* ---------- heo ---------- */
 function pig(mood = 'happy', size) {
+  const E = '#4a1028';
   const eyes = {
-    happy: '<path d="M37 52q7-8 14 0M69 52q7-8 14 0" fill="none" stroke="#5a1a35" stroke-width="4" stroke-linecap="round"/>',
-    wow: '<circle cx="44" cy="50" r="6" fill="#5a1a35"/><circle cx="76" cy="50" r="6" fill="#5a1a35"/><circle cx="46" cy="48" r="2" fill="#fff"/><circle cx="78" cy="48" r="2" fill="#fff"/>',
-    sad: '<circle cx="44" cy="52" r="5" fill="#5a1a35"/><circle cx="76" cy="52" r="5" fill="#5a1a35"/><path d="M36 42l12 4M84 42l-12 4" stroke="#5a1a35" stroke-width="3" stroke-linecap="round"/><path d="M84 60q4 8 0 11q-4-3 0-11z" fill="#7cc8ff"/>',
-    wink: '<path d="M37 52q7-8 14 0" fill="none" stroke="#5a1a35" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="50" r="6" fill="#5a1a35"/><circle cx="78" cy="48" r="2" fill="#fff"/>'
+    happy: `<path d="M38 66q7-8 14 0M68 66q7-8 14 0" fill="none" stroke="${E}" stroke-width="4" stroke-linecap="round"/>`,
+    wow: `<circle cx="45" cy="64" r="6" fill="${E}"/><circle cx="75" cy="64" r="6" fill="${E}"/><circle cx="47" cy="62" r="2" fill="#fff"/><circle cx="77" cy="62" r="2" fill="#fff"/>`,
+    sad: `<circle cx="45" cy="66" r="5" fill="${E}"/><circle cx="75" cy="66" r="5" fill="${E}"/><path d="M37 57l12 4M83 57l-12 4" stroke="${E}" stroke-width="3" stroke-linecap="round"/><path d="M85 72q4 8 0 11q-4-3 0-11z" fill="#7cc8ff"/>`,
+    wink: `<path d="M38 66q7-8 14 0" fill="none" stroke="${E}" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="64" r="6" fill="${E}"/><circle cx="77" cy="62" r="2" fill="#fff"/>`
   }[mood] || '';
-  const mouth = mood === 'sad' ? '<path d="M52 95q8-5 16 0" fill="none" stroke="#5a1a35" stroke-width="3" stroke-linecap="round"/>'
-    : '<path d="M50 92q10 9 20 0" fill="#c2416f" stroke="#5a1a35" stroke-width="3" stroke-linecap="round"/>';
-  return `<svg viewBox="0 0 120 120" ${size ? `width="${size}" height="${size}"` : ''} role="img" aria-label="Heo Doheogo">
-  <path d="M18 34Q10 6 36 14Q30 26 30 34z" fill="#ff8fb8" stroke="#e8558f" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M102 34Q110 6 84 14Q90 26 90 34z" fill="#ff8fb8" stroke="#e8558f" stroke-width="3" stroke-linejoin="round"/>
-  <ellipse cx="60" cy="62" rx="48" ry="44" fill="#ffb3cf" stroke="#e8558f" stroke-width="3"/>
-  <ellipse cx="30" cy="70" rx="9" ry="6" fill="#ff7aa8" opacity=".55"/><ellipse cx="90" cy="70" rx="9" ry="6" fill="#ff7aa8" opacity=".55"/>
+  const mouth = mood === 'sad' ? `<path d="M53 103q7-5 14 0" fill="none" stroke="${E}" stroke-width="3" stroke-linecap="round"/>`
+    : `<path d="M51 99q9 8 18 0" fill="#c2416f" stroke="${E}" stroke-width="3" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 120 120" ${size ? `width="${size}" height="${size}"` : ''} role="img" aria-label="Heo Doheogo đội mũ đỏ">
+  <path d="M17 58Q2 46 7 28Q22 32 30 46z" fill="#ff9cc0" stroke="#b5194a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M103 58Q118 46 113 28Q98 32 90 46z" fill="#ff9cc0" stroke="#b5194a" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="69" rx="47" ry="42" fill="#ffc2d6" stroke="#b5194a" stroke-width="3"/>
+  <path d="M19 58Q19 22 60 19Q101 22 101 58Q60 45 19 58z" fill="#e8343f" stroke="#a3121d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 20V51M40 24Q35 38 38 54M80 24Q85 38 82 54" fill="none" stroke="#a3121d" stroke-width="2" opacity=".55"/>
+  <path d="M20 57Q60 44 100 57" fill="none" stroke="#ffcc33" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="60" cy="16" r="6.5" fill="#ffcc33" stroke="#a3121d" stroke-width="2.5"/>
+  <ellipse cx="29" cy="82" rx="8" ry="5.5" fill="#ff6f9c" opacity=".5"/><ellipse cx="91" cy="82" rx="8" ry="5.5" fill="#ff6f9c" opacity=".5"/>
   ${eyes}
-  <ellipse cx="60" cy="75" rx="18" ry="12" fill="#ff8fb8" stroke="#e8558f" stroke-width="3"/>
-  <ellipse cx="53" cy="75" rx="3.5" ry="5" fill="#b8325f"/><ellipse cx="67" cy="75" rx="3.5" ry="5" fill="#b8325f"/>
+  <ellipse cx="60" cy="85" rx="16" ry="11" fill="#ff9cc0" stroke="#b5194a" stroke-width="3"/>
+  <ellipse cx="54" cy="85" rx="3" ry="4.5" fill="#9e1846"/><ellipse cx="66" cy="85" rx="3" ry="4.5" fill="#9e1846"/>
   ${mouth}
-  <g transform="translate(96 22) rotate(18)"><path d="M0-8L8 0 0 8-8 0z" fill="#e8343f" stroke="#a3121d" stroke-width="2"/><circle r="2.5" fill="#ffcc33"/><path d="M0 8v8" stroke="#e8343f" stroke-width="2.5"/><path d="M-3 16h6l1 9h-8z" fill="#e8343f"/></g>
   </svg>`;
 }
 const MSG = {
@@ -277,19 +281,21 @@ function viewHome() {
   const h = $('.node.here'); if (h && S.done[0]) setTimeout(() => h.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50);
 }
 function heroArt() {
-  return `<svg viewBox="0 0 360 300" role="img" aria-label="Heo Doheogo cầm đèn lồng giữa các chữ Hán">
+  const tile = (x, y, r, z, fs) => `<g transform="rotate(${r} ${x} ${y})"><rect x="${x - 36}" y="${y - 36}" width="72" height="72" rx="14" fill="#fff8e6" stroke="#ffcc33" stroke-width="4"/><text x="${x}" y="${y + 15}" text-anchor="middle" font-size="${fs}" fill="#b5194a">${z}</text></g>`;
+  const coin = (x, y) => `<g transform="translate(${x} ${y})"><circle r="11" fill="#ffcc33" stroke="#b88300" stroke-width="2"/><rect x="-4" y="-4" width="8" height="8" fill="none" stroke="#b88300" stroke-width="2"/></g>`;
+  return `<svg viewBox="0 0 360 300" role="img" aria-label="Heo Doheogo đội mũ đỏ, cầm đèn lồng giữa các chữ Hán">
   <g font-family="PingFang SC,Noto Sans SC,sans-serif" font-weight="700">
-    <g transform="rotate(-10 60 60)"><rect x="22" y="26" width="76" height="76" rx="16" fill="#fff" stroke="#e8558f" stroke-width="3"/><text x="60" y="80" text-anchor="middle" font-size="44" fill="#c4245e">你</text></g>
-    <g transform="rotate(9 300 60)"><rect x="262" y="22" width="76" height="76" rx="16" fill="#fff" stroke="#e8558f" stroke-width="3"/><text x="300" y="76" text-anchor="middle" font-size="44" fill="#c4245e">好</text></g>
-    <g transform="rotate(-6 306 230)"><rect x="270" y="190" width="70" height="70" rx="16" fill="#fff" stroke="#e8558f" stroke-width="3"/><text x="305" y="240" text-anchor="middle" font-size="40" fill="#c4245e">学</text></g>
-    <g transform="rotate(8 54 230)"><rect x="18" y="194" width="70" height="70" rx="16" fill="#fff" stroke="#e8558f" stroke-width="3"/><text x="53" y="244" text-anchor="middle" font-size="40" fill="#c4245e">中</text></g>
+    ${tile(58, 62, -9, '你', 42)}${tile(300, 58, 8, '好', 42)}${tile(52, 232, 7, '中', 40)}${tile(308, 232, -6, '文', 40)}
   </g>
-  <ellipse cx="180" cy="284" rx="92" ry="11" fill="#e8558f" opacity=".18"/>
-  <ellipse cx="180" cy="230" rx="76" ry="56" fill="#ffb3cf" stroke="#e8558f" stroke-width="3"/>
-  <ellipse cx="146" cy="282" rx="20" ry="9" fill="#ff8fb8" stroke="#e8558f" stroke-width="3"/><ellipse cx="214" cy="282" rx="20" ry="9" fill="#ff8fb8" stroke="#e8558f" stroke-width="3"/>
-  <g transform="translate(96 36) scale(1.4)">${pig('happy').replace(/<\/?svg[^>]*>/g, '')}</g>
-  <path d="M238 214q30-20 40-50" stroke="#e8558f" stroke-width="10" stroke-linecap="round" fill="none"/>
-  <g transform="translate(282 150)"><path d="M0-40v14" stroke="#a3121d" stroke-width="3"/><rect x="-10" y="-28" width="20" height="5" rx="2" fill="#ffcc33"/><ellipse cy="-6" rx="22" ry="19" fill="#e8343f"/><path d="M-8-23q-6 17 0 34M8-23q6 17 0 34" stroke="#ff8a8a" stroke-width="2" fill="none"/><text y="2" text-anchor="middle" font-size="17" font-weight="700" fill="#ffcc33" font-family="PingFang SC,Noto Sans SC,sans-serif">福</text><rect x="-10" y="11" width="20" height="5" rx="2" fill="#ffcc33"/><path d="M0 16v14" stroke="#e8343f" stroke-width="3"/></g>
+  ${coin(122, 30)}${coin(238, 26)}${coin(20, 150)}
+  <circle cx="180" cy="122" r="98" fill="#fff" opacity=".13"/>
+  <ellipse cx="180" cy="284" rx="92" ry="11" fill="#5a0f2c" opacity=".25"/>
+  <path d="M110 250Q104 196 180 190Q256 196 250 250Q250 284 180 284Q110 284 110 250z" fill="#e8343f" stroke="#a3121d" stroke-width="3"/>
+  <path d="M180 192V284" stroke="#ffcc33" stroke-width="4"/><circle cx="180" cy="222" r="4" fill="#ffcc33"/><circle cx="180" cy="250" r="4" fill="#ffcc33"/>
+  <ellipse cx="148" cy="284" rx="19" ry="8" fill="#ff9cc0" stroke="#b5194a" stroke-width="3"/><ellipse cx="212" cy="284" rx="19" ry="8" fill="#ff9cc0" stroke="#b5194a" stroke-width="3"/>
+  <g transform="translate(96 24) scale(1.4)">${pig('happy').replace(/<\/?svg[^>]*>/g, '')}</g>
+  <path d="M244 228q28-12 40-40" stroke="#e8343f" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="285" cy="188" r="8" fill="#ffc2d6" stroke="#b5194a" stroke-width="3"/>
+  <g transform="translate(286 152)"><path d="M0-40v14" stroke="#ffcc33" stroke-width="3"/><rect x="-10" y="-28" width="20" height="5" rx="2" fill="#ffcc33"/><ellipse cy="-6" rx="22" ry="19" fill="#ff4d4f" stroke="#a3121d" stroke-width="2"/><path d="M-8-23q-6 17 0 34M8-23q6 17 0 34" stroke="#ffb0a8" stroke-width="2" fill="none"/><text y="2" text-anchor="middle" font-size="17" font-weight="700" fill="#ffcc33" font-family="PingFang SC,Noto Sans SC,sans-serif">福</text><rect x="-10" y="11" width="20" height="5" rx="2" fill="#ffcc33"/><path d="M0 16v14" stroke="#ffcc33" stroke-width="3"/></g>
   </svg>`;
 }
 
@@ -713,7 +719,7 @@ function viewViet(arg) {
     const el = $('#box' + i); el.style.width = el.style.height = size + 'px';
     return HW.create(el, c, {
       width: size, height: size, padding: Math.round(size * 0.06), showCharacter: false, showOutline: false,
-      strokeColor: cssVar('--deep') || '#c4245e', outlineColor: cssVar('--line') || '#ffd0e3', highlightColor: '#ff6fa6', drawingColor: cssVar('--ink') || '#3b1a2c',
+      strokeColor: cssVar('--deep') || '#c4245e', outlineColor: cssVar('--line') || '#ffd0e3', highlightColor: '#e8457c', drawingColor: cssVar('--ink') || '#3b1a2c',
       drawingWidth: Math.max(14, size / 14), strokeAnimationSpeed: 1.1, delayBetweenStrokes: 180,
       charDataLoader: (ch, done) => done(DATA[ch])
     });
